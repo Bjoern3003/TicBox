@@ -13,22 +13,24 @@ class StringResourcesTest {
     private val languages = listOf("values", "values-de", "values-zh", "values-b+zh+Hant")
 
     private fun load(folder: String): Map<String, List<String>> {
-        val document =
-            DocumentBuilderFactory.newInstance()
-                .newDocumentBuilder()
-                .parse(File(res, "$folder/strings.xml"))
         val entries = mutableMapOf<String, List<String>>()
-        val strings = document.getElementsByTagName("string")
-        for (index in 0 until strings.length) {
-            val element = strings.item(index) as Element
-            entries[element.getAttribute("name")] = listOf(element.textContent)
-        }
-        val plurals = document.getElementsByTagName("plurals")
-        for (index in 0 until plurals.length) {
-            val element = plurals.item(index) as Element
-            val items = element.getElementsByTagName("item")
-            entries["plurals/" + element.getAttribute("name")] =
-                (0 until items.length).map { items.item(it).textContent }
+        listOf("strings.xml", "health-connect.xml").forEach { fileName ->
+            val document =
+                DocumentBuilderFactory.newInstance()
+                    .newDocumentBuilder()
+                    .parse(File(res, "$folder/$fileName"))
+            val strings = document.getElementsByTagName("string")
+            for (index in 0 until strings.length) {
+                val element = strings.item(index) as Element
+                entries[element.getAttribute("name")] = listOf(element.textContent)
+            }
+            val plurals = document.getElementsByTagName("plurals")
+            for (index in 0 until plurals.length) {
+                val element = plurals.item(index) as Element
+                val items = element.getElementsByTagName("item")
+                entries["plurals/" + element.getAttribute("name")] =
+                    (0 until items.length).map { items.item(it).textContent }
+            }
         }
         return entries
     }
