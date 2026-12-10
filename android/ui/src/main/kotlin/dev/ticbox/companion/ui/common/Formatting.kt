@@ -28,7 +28,8 @@ import kotlinx.coroutines.delay
 fun currentLocale(): Locale = contentLocale(LocalConfiguration.current.locales[0])
 
 fun contentLocale(system: Locale?): Locale =
-    system?.takeIf { it.language == "en" || it.language == "de" || it.language == "zh" } ?: Locale.US
+    system?.takeIf { it.language == "en" || it.language == "de" || it.language == "zh" }
+        ?: Locale.US
 
 fun formatNumber(value: Number, locale: Locale): String =
     NumberFormat.getIntegerInstance(locale).format(value)
